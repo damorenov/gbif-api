@@ -58,8 +58,36 @@ public enum DatasetSubtype {
   /**
    * Observation data. Possible monitoring and field observations.
    */
-  OBSERVATION;
-
+  OBSERVATION,
+  /**
+   * Interview data.
+   */
+  INTERVIEW,
+  /**
+   * Survey data.
+   */
+  SURVEY,
+  /**
+   * Others Data.
+   */
+  SOCIOECOLOGICAL_OTHERS,
+  /**
+   * Sound Material.
+   */
+  SOUND,
+  /**
+   * Image material.
+   */
+  IMAGE,
+  /**
+   * Video material.
+   */
+  VIDEO,
+  /**
+   * Other material.
+   */
+  MULTIMEDIA_OTHERS;
+  
   /**
    * A set of all DatasetSubtype that belong to DatasetType OCCURRENCE.
    *
@@ -78,6 +106,26 @@ public enum DatasetSubtype {
     Collections.unmodifiableSet(
       new HashSet<>(Arrays.asList(TAXONOMIC_AUTHORITY, NOMENCLATOR_AUTHORITY, INVENTORY_THEMATIC,
         INVENTORY_REGIONAL, GLOBAL_SPECIES_DATASET, DERIVED_FROM_OCCURRENCE)));
+ 
+  /**
+   * A set of all DatasetSubtype that belong to DatasetType SOCIOECOLOGICAL.
+   *
+   * @see DatasetType#SOCIOECOLOGICAL
+   */ 
+  
+  public static final Set<DatasetSubtype> SOCIOECOLOGICAL_DATASET_SUBTYPES =
+		    Collections.unmodifiableSet(
+		      new HashSet<>(Arrays.asList(INTERVIEW, SURVEY, SOCIOECOLOGICAL_OTHERS)));
+  
+  /**
+   * A set of all DatasetSubtype that belong to DatasetType MULTIMEDIA.
+   *
+   * @see DatasetType#MULTIMEDIA
+   */ 
+  
+  public static final Set<DatasetSubtype> MULTIMEDIA_DATASET_SUBTYPES =
+		    Collections.unmodifiableSet(
+		      new HashSet<>(Arrays.asList(SOUND, IMAGE, VIDEO, MULTIMEDIA_OTHERS)));
 
   /**
    * @return the matching DatasetSubtype or null

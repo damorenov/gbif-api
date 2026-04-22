@@ -36,7 +36,37 @@ public enum DatasetType {
   /**
    * A dataset about a sampling event.
    */
-  SAMPLING_EVENT;
+  SAMPLING_EVENT,
+	
+  /**
+   * A dataset about a Socioecological data.
+   */
+  SOCIOECOLOGICAL,
+
+  /**
+   * A dataset about a multimedia data.
+   */
+  MULTIMEDIA,
+  
+  /**
+   * A dataset about a environmental data.
+   */
+  ENVIRONMENTAL,
+	
+  /**
+   * A dataset about a genetics data.
+   */
+  GENETICS,
+  
+  /**
+   * A dataset about a chemical data.
+   */
+  CHEMICAL,
+  
+  /**
+   * A dataset about a bibliography data.
+   */
+  BIBLIOGRAPHY;
 
   /**
    * @return the matching DatasetType or null

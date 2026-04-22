@@ -8,7 +8,7 @@
   </parent>
 
   <artifactId>gbif-api</artifactId>
-  <version>0.155</version>
+  <version>0.156-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>GBIF Common :: API</name>

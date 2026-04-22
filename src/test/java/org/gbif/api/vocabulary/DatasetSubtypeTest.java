@@ -36,6 +36,9 @@ public class DatasetSubtypeTest {
     assertEquals(DatasetSubtype.DERIVED_FROM_OCCURRENCE, DatasetSubtype.fromString("DERIVED_FROM_OCCURRENCE"));
     assertEquals(DatasetSubtype.SPECIMEN, DatasetSubtype.fromString("SPECIMEN"));
     assertEquals(DatasetSubtype.OBSERVATION, DatasetSubtype.fromString("OBSERVATION"));
+    assertEquals(DatasetSubtype.SOUND, DatasetSubtype.fromString("SOUND"));
+    assertEquals(DatasetSubtype.IMAGE, DatasetSubtype.fromString("image"));
+    assertEquals(DatasetSubtype.SOCIOECOLOGICAL_OTHERS, DatasetSubtype.fromString("SOCIOECOLOGICAL_OTHERS"));
   }
 
   @Test
@@ -55,6 +58,15 @@ public class DatasetSubtypeTest {
     assertTrue(DatasetSubtype.CHECKLIST_DATASET_SUBTYPES.contains(DatasetSubtype.GLOBAL_SPECIES_DATASET));
     assertTrue(DatasetSubtype.CHECKLIST_DATASET_SUBTYPES.contains(DatasetSubtype.DERIVED_FROM_OCCURRENCE));
   }
+  
+  
+  @Test
+  public void testSocioecologicalDataSetSubtypes() {
+    assertEquals(3, DatasetSubtype.SOCIOECOLOGICAL_DATASET_SUBTYPES.size());
+    assertTrue(DatasetSubtype.SOCIOECOLOGICAL_DATASET_SUBTYPES.contains(DatasetSubtype.INTERVIEW));
+    assertTrue(DatasetSubtype.SOCIOECOLOGICAL_DATASET_SUBTYPES.contains(DatasetSubtype.SURVEY));
+    assertTrue(DatasetSubtype.SOCIOECOLOGICAL_DATASET_SUBTYPES.contains(DatasetSubtype.SOCIOECOLOGICAL_OTHERS));
+  }
 
   /**
    * A test to make sure all values of the enumeration are in at exactly one of the two sets (groups).
@@ -63,14 +75,12 @@ public class DatasetSubtypeTest {
   public void testEnumerationGrouping() {
     for (DatasetSubtype e : DatasetSubtype.values()) {
       if (DatasetSubtype.CHECKLIST_DATASET_SUBTYPES.contains(e) && DatasetSubtype.OCCURRENCE_DATASET_SUBTYPES
-        .contains(e)) {
+        .contains(e) && DatasetSubtype.SOCIOECOLOGICAL_DATASET_SUBTYPES.contains(e) && DatasetSubtype.MULTIMEDIA_DATASET_SUBTYPES.contains(e)) {
         fail("Enumeration present in both sets - can only be present in one");
-      } else if (!DatasetSubtype.CHECKLIST_DATASET_SUBTYPES.contains(e) && !DatasetSubtype.OCCURRENCE_DATASET_SUBTYPES
-        .contains(e)) {
+      } else if (!DatasetSubtype.CHECKLIST_DATASET_SUBTYPES.contains(e) && !DatasetSubtype.OCCURRENCE_DATASET_SUBTYPES.contains(e) && !DatasetSubtype.SOCIOECOLOGICAL_DATASET_SUBTYPES.contains(e) && !DatasetSubtype.MULTIMEDIA_DATASET_SUBTYPES.contains(e)) {
         fail("Enumeration not present in either set");
       } else {
-        assertTrue(DatasetSubtype.CHECKLIST_DATASET_SUBTYPES.contains(e) || DatasetSubtype.OCCURRENCE_DATASET_SUBTYPES
-          .contains(e));
+        assertTrue(DatasetSubtype.CHECKLIST_DATASET_SUBTYPES.contains(e) || DatasetSubtype.OCCURRENCE_DATASET_SUBTYPES.contains(e) || DatasetSubtype.SOCIOECOLOGICAL_DATASET_SUBTYPES.contains(e) || DatasetSubtype.MULTIMEDIA_DATASET_SUBTYPES.contains(e));
       }
     }
   }
